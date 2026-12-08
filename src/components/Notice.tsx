@@ -5,8 +5,8 @@ export default function Notice() {
         <div id="notice">
             <div id="notice-container">
                 <div id="notice-content">
-                    <img id="arrow" src="/icons/arrow.png" />
-                    <img id="phone" src="/icons/phone.png" />
+                    <img id="arrow" src="/components/notice/rotate.png" />
+                    <img id="phone" src="/components/notice/phone.png" />
                 </div>
             </div>
         </div>

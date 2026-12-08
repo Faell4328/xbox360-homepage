@@ -19,7 +19,7 @@ function getSounds(): Record<SoundName, HTMLAudioElement> {
     if (!cache) {
         cache = Object.fromEntries(
             soundNames.map((name) => {
-                const audio = new Audio(`/${name}`);
+                const audio = new Audio(`/sound-effects/${name}`);
                 audio.preload = 'auto';
                 return [name, audio];
             })

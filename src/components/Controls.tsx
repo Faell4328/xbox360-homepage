@@ -25,19 +25,31 @@ export default function Controls({
             <div className="controls">
                 {showArrows && (
                     <div className="control control-arrows">
-                        <img ref={arrowsIconRef} src="/xbox-arrows.png" alt="" />
+                        <img
+                            ref={arrowsIconRef}
+                            src="/components/controls/xbox-controller-arrows.png"
+                            alt=""
+                        />
                         <p>Arrows</p>
                     </div>
                 )}
                 {showA && (
                     <div className="control">
-                        <img ref={aIconRef} src="/xbox-a.png" alt="" />
+                        <img
+                            ref={aIconRef}
+                            src="/components/controls/xbox-controller-a.png"
+                            alt=""
+                        />
                         <p>Select</p>
                     </div>
                 )}
                 {showB && (
                     <div className="control">
-                        <img ref={bIconRef} src="/xbox-b.png" alt="" />
+                        <img
+                            ref={bIconRef}
+                            src="/components/controls/xbox-controller-b.png"
+                            alt=""
+                        />
                         <p>Back</p>
                     </div>
                 )}

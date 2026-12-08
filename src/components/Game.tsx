@@ -30,13 +30,17 @@ export default function Game({ image, name, selected, rating, icon }: GameProps)
                     <img
                         key={position}
                         className="game-rating"
-                        src={`icons/${starFor(rating, position)}.png`}
+                        src={`/components/games/${starFor(rating, position)}.png`}
                         alt=""
                     />
                 ))}
             </div>
             {platforms.length === 1 && (
-                <img className="game-icon" src={`icons/${platforms[0]}.png`} alt={platforms[0]} />
+                <img
+                    className="game-icon"
+                    src={`/components/games/${platforms[0]}.png`}
+                    alt={platforms[0]}
+                />
             )}
             {platforms.length > 1 && (
                 <div className="game-icon-list">
@@ -44,7 +48,7 @@ export default function Game({ image, name, selected, rating, icon }: GameProps)
                         <img
                             key={platform}
                             className="game-icon-list-item"
-                            src={`icons/${platform}.png`}
+                            src={`/components/games/${platform}.png`}
                             alt={platform}
                         />
                     ))}

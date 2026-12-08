@@ -82,7 +82,7 @@ export default function GameList({ closing, onClosing, onClosed, bIconRef }: Scr
                 {GAMES.map((game, index) => (
                     <Game
                         key={game.name}
-                        image={`games/${game.image}`}
+                        image={`/components/games/${game.image}`}
                         name={game.name}
                         rating={game.rating}
                         icon={game.icon}

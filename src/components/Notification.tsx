@@ -29,7 +29,7 @@ export default function Notification({ message, nonce }: NotificationProps) {
             <img
                 key={`orb-${nonce}`}
                 id="notification-orb"
-                src="/xbox-orb.png"
+                src="/components/notification/xbox-orb.png"
                 alt=""
                 loading="eager"
             />

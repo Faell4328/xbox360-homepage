@@ -5,10 +5,10 @@ import { useBackButton } from '../hooks/useBackButton';
 import { useTimeouts } from '../hooks/useTimeouts';
 import type { ScreenProps } from '../interfaces';
 
-const LOGO_IDLE = '/dvd-screensaver/head1.png';
-const LOGO_BOUNCE = '/dvd-screensaver/head2.png';
-const LOGO_WIN = '/dvd-screensaver/head3.png';
-const LOGO_GIVEUP = '/dvd-screensaver/head4.png';
+const LOGO_IDLE = '/components/dvd-screensaver/head1.png';
+const LOGO_BOUNCE = '/components/dvd-screensaver/head2.png';
+const LOGO_WIN = '/components/dvd-screensaver/head3.png';
+const LOGO_GIVEUP = '/components/dvd-screensaver/head4.png';
 
 const CROSS_TIME = 1.5;
 
@@ -163,11 +163,11 @@ export default function DvdScreensaver({ closing, onClosing, onClosed, bIconRef 
                 >
                     <img className="dvd-logo" ref={logoRef} src={LOGO_IDLE} />
                 </div>
-                <img className="dvd-crt" src="/dvd-screensaver/crt.png" />
+                <img className="dvd-crt" src="/components/dvd-screensaver/crt.png" />
             </div>
-            <audio ref={nopeAudio1Ref} src="/dvd-screensaver/nope.mp3" />
-            <audio ref={nopeAudio2Ref} src="/dvd-screensaver/nope.mp3" />
-            <audio ref={wowAudioRef} src="/dvd-screensaver/wow.mp3" />
+            <audio ref={nopeAudio1Ref} src="/components/dvd-screensaver/nope.mp3" />
+            <audio ref={nopeAudio2Ref} src="/components/dvd-screensaver/nope.mp3" />
+            <audio ref={wowAudioRef} src="/components/dvd-screensaver/wow.mp3" />
         </div>
     );
 }

@@ -13,7 +13,7 @@ export default function AboutMe({ closing, onClosing, onClosed, bIconRef }: Scre
             }}
         >
             <div className="about-container">
-                <img src="/about-me/avatar.png" alt="Faell4328 avatar" />
+                <img src="/components/about-me/avatar.png" alt="Faell4328 avatar" />
                 <div className="about-content">
                     <h1>Faell4328</h1>
                     <hr />
@@ -33,7 +33,10 @@ export default function AboutMe({ closing, onClosing, onClosed, bIconRef }: Scre
                         <div>
                             <div className="about-project">
                                 <div className="about-project-icon">
-                                    <img src="/about-me/ottavada.png" alt="Ottavada" />
+                                    <img
+                                        src="/components/about-me/project-ottavada.png"
+                                        alt="Ottavada"
+                                    />
                                 </div>
                                 <div className="about-project-description">
                                     <b>Ottavada</b>
@@ -46,7 +49,10 @@ export default function AboutMe({ closing, onClosing, onClosed, bIconRef }: Scre
                             </div>
                             <div className="about-project">
                                 <div className="about-project-icon">
-                                    <img src="/about-me/chess.png" alt="Chess Engine" />
+                                    <img
+                                        src="/components/about-me/project-chess.png"
+                                        alt="Chess Engine"
+                                    />
                                 </div>
                                 <div className="about-project-description">
                                     <b>Chess Engine</b>
@@ -58,7 +64,7 @@ export default function AboutMe({ closing, onClosing, onClosed, bIconRef }: Scre
                     </section>
                 </div>
             </div>
-            <audio loop autoPlay src="/about-me/background-sound.mp3" />
+            <audio loop autoPlay src="/components/about-me/sounds/background-sound.mp3" />
         </div>
     );
 }

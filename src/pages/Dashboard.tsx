@@ -158,7 +158,7 @@ export default function Dashboard() {
     return (
         <main
             style={{
-                backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 50%, rgba(0, 0, 0, 0.5)),url('bg-${theme}.jpg')`,
+                backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 50%, rgba(0, 0, 0, 0.5)),url('background/bg-${theme}.jpg')`,
             }}
             className="dashboard has-wallpaper"
         >
