@@ -9,7 +9,7 @@ interface ControlsProps {
     bIconRef: RefObject<HTMLImageElement | null>;
 }
 
-export default function Controls({
+export default function XboxControls({
     closing,
     screen,
     arrowsIconRef,
@@ -27,7 +27,7 @@ export default function Controls({
                     <div className="control control-arrows">
                         <img
                             ref={arrowsIconRef}
-                            src="/components/controls/xbox-controller-arrows.png"
+                            src="/components/xbox-controls/arrows-button.png"
                             alt=""
                         />
                         <p>Arrows</p>
@@ -35,21 +35,13 @@ export default function Controls({
                 )}
                 {showA && (
                     <div className="control">
-                        <img
-                            ref={aIconRef}
-                            src="/components/controls/xbox-controller-a.png"
-                            alt=""
-                        />
+                        <img ref={aIconRef} src="/components/xbox-controls/button-a.png" alt="" />
                         <p>Select</p>
                     </div>
                 )}
                 {showB && (
                     <div className="control">
-                        <img
-                            ref={bIconRef}
-                            src="/components/controls/xbox-controller-b.png"
-                            alt=""
-                        />
+                        <img ref={bIconRef} src="/components/xbox-controls/button-b.png" alt="" />
                         <p>Back</p>
                     </div>
                 )}

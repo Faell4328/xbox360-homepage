@@ -1,0 +1,43 @@
+/* ---------- Controles do GBA (relativos ao console) ---------- */
+.gba-arrow,
+.gba-button-a,
+.gba-button-b {
+    width: clamp(4rem, 8vmin, 10rem);
+    height: clamp(4rem, 8vmin, 10rem);
+    flex-shrink: 0;
+}
+
+#container-arrows {
+    position: absolute;
+    top: calc(100dvh - (clamp(4rem, 7vmin, 10rem)) * 4);
+    right: calc(100dvw - (clamp(4rem, 7vmin, 10rem)) * 4);
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+#container-buttons {
+    position: absolute;
+    top: calc(100dvh - (clamp(4rem, 7vmin, 10rem)) * 3);
+    left: calc(100dvw - (clamp(4rem, 7vmin, 10rem)) * 3);
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+#container-arrows div,
+#container-buttons div {
+    display: block;
+}
+
+#arrow-2 {
+    transform: rotate(90deg);
+}
+
+#arrow-3 {
+    transform: rotate(180deg);
+}
+
+#arrow-4 {
+    transform: rotate(270deg);
+}

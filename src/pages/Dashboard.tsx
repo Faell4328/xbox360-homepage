@@ -4,7 +4,7 @@ import Notice from '../components/Notice';
 import Notification from '../components/Notification';
 import Tile from '../components/Tile';
 import GameList from '../components/GameList';
-import Controls from '../components/Controls';
+import XboxControls from '../components/XboxControls';
 import DvdScreensaver from '../components/DvdScreensaver';
 import AboutMe from '../components/AboutMe';
 import ThemeSelector from '../components/ThemeSelector';
@@ -15,6 +15,7 @@ import { useTimeouts } from '../hooks/useTimeouts';
 import { directionOf } from '../lib/keys';
 import { TILES, TRAY_TILE } from '../content/tiles';
 import type { ScreenStatus } from '../types';
+import GbaControls from '../components/GbaControls';
 
 const A_RELEASE_DELAY = 500;
 const REDIRECT_DELAY = 3000;
@@ -23,6 +24,7 @@ const GRID = buildGrid(TILES);
 const LAYOUT = gridRows(GRID);
 
 export default function Dashboard() {
+    const [isMobile, setIsMobile] = useState(false);
     const [theme, setTheme] = useState('xbox');
     const { status: discStatus, statusRef, toggleTray } = useDiscTray();
     const schedule = useTimeouts();
@@ -131,8 +133,10 @@ export default function Dashboard() {
         screen === 'dashboard' && !closing && !aPressed && selectedTile === tileIndex;
 
     useEffect(() => {
-        // const isTouchDevice =
-        //     matchMedia('(pointer: coarse)').matches && matchMedia('(hover: none)').matches;
+        const isTouchDevice =
+            matchMedia('(pointer: coarse)').matches && matchMedia('(hover: none)').matches;
+
+        setIsMobile(isTouchDevice);
 
         const orientation = matchMedia('(orientation: landscape)');
 
@@ -229,7 +233,7 @@ export default function Dashboard() {
                         </tbody>
                     </table>
                 </div>
-                <Controls
+                <XboxControls
                     closing={closing}
                     screen={screen}
                     arrowsIconRef={arrowsIconRef}
@@ -237,6 +241,7 @@ export default function Dashboard() {
                     bIconRef={bIconRef}
                 />
             </div>
+            {isMobile && <GbaControls />}
         </main>
     );
 }
