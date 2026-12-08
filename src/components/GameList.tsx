@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import '../style/components/games.css';
 import Game from './Game';
 import { playSound } from '../lib/sounds';
@@ -7,27 +7,45 @@ import { horizontalStep } from '../lib/keys';
 import { GAMES } from '../content/games';
 import type { ScreenProps } from '../interfaces';
 
-const CARD_WIDTH = 380;
-const GAP = 20;
-const STEP = CARD_WIDTH + GAP;
-const PAGE_PADDING = 120; // 60px on each side of .games-page
-
 export default function GameList({ closing, onClosing, onClosed, bIconRef }: ScreenProps) {
     const [selectedGame, setSelectedGame] = useState(0);
     const [offsetX, setOffsetX] = useState(0);
-
+    const pageRef = useRef<HTMLDivElement>(null);
+    const containerRef = useRef<HTMLDivElement>(null);
     useBackButton('games', { closing, onClosing, bIconRef });
 
-    useEffect(() => {
-        const visibleArea = window.innerWidth - PAGE_PADDING;
-        const visibleCount = Math.max(1, Math.floor((visibleArea + GAP) / STEP));
+    useLayoutEffect(() => {
+        const updateOffset = () => {
+            const page = pageRef.current;
+            const container = containerRef.current;
+            if (!page || !container) return;
 
-        const page = Math.floor(selectedGame / visibleCount);
-        const totalWidth = GAMES.length * STEP - GAP;
-        const maxScroll = Math.max(0, totalWidth - visibleArea);
-        const target = Math.min(page * visibleCount * STEP, maxScroll);
+            const firstCard = container.querySelector<HTMLElement>('.game-container');
+            if (!firstCard) return;
 
-        setOffsetX(-target);
+            const gap = parseFloat(getComputedStyle(container).columnGap) || 0;
+            const cardWidth = firstCard.getBoundingClientRect().width;
+            const step = cardWidth + gap;
+
+            const pageStyle = getComputedStyle(page);
+            const padding = parseFloat(pageStyle.paddingLeft) + parseFloat(pageStyle.paddingRight);
+            const visibleArea = page.getBoundingClientRect().width - padding;
+
+            const visibleCount = Math.max(1, Math.floor((visibleArea + gap) / step));
+            const currentPage = Math.floor(selectedGame / visibleCount);
+            const totalWidth = GAMES.length * step - gap;
+            const maxScroll = Math.max(0, totalWidth - visibleArea);
+            const target = Math.min(currentPage * visibleCount * step, maxScroll);
+
+            setOffsetX(-target);
+        };
+
+        updateOffset();
+
+        const observer = new ResizeObserver(updateOffset);
+        if (pageRef.current) observer.observe(pageRef.current);
+
+        return () => observer.disconnect();
     }, [selectedGame]);
 
     useEffect(() => {
@@ -50,12 +68,17 @@ export default function GameList({ closing, onClosing, onClosed, bIconRef }: Scr
 
     return (
         <div
+            ref={pageRef}
             className={`games-page ${closing ? ' games-hidden' : ''}`}
             onTransitionEnd={(event) => {
                 if (closing && event.target === event.currentTarget) onClosed(false);
             }}
         >
-            <div style={{ transform: `translateX(${offsetX}px)` }} className="game-list-container">
+            <div
+                ref={containerRef}
+                style={{ transform: `translateX(${offsetX}px)` }}
+                className="game-list-container"
+            >
                 {GAMES.map((game, index) => (
                     <Game
                         key={game.name}

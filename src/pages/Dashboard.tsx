@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { playSound } from '../lib/sounds';
-import Menu from '../components/Menu';
+import Notice from '../components/Notice';
 import Notification from '../components/Notification';
 import Tile from '../components/Tile';
 import GameList from '../components/GameList';
@@ -22,22 +22,13 @@ const REDIRECT_DELAY = 3000;
 const GRID = buildGrid(TILES);
 const LAYOUT = gridRows(GRID);
 
-function redirectMobileUser() {
-    window.location.href = 'https://www.google.com/search?q=cat';
-}
-
-function sceneClassName(screen: ScreenStatus, closing: boolean): string {
-    if (screen === 'menu') return 'scene-hidden';
-    if (screen !== 'dashboard') return closing ? 'zoom-out' : 'zoom-in';
-    return closing ? 'scene-hidden' : 'scene-visible';
-}
-
 export default function Dashboard() {
     const [theme, setTheme] = useState('xbox');
     const { status: discStatus, statusRef, toggleTray } = useDiscTray();
     const schedule = useTimeouts();
 
-    const [screen, setScreen] = useState<ScreenStatus>('menu');
+    const [screen, setScreen] = useState<ScreenStatus>('notice');
+    const [oldScreen, setOldScreen] = useState<ScreenStatus>('');
     const [closing, setClosing] = useState(false);
     const [selectedCell, setSelectedCell] = useState(0);
     const [aPressed, setAPressed] = useState(false);
@@ -54,13 +45,15 @@ export default function Dashboard() {
     }, []);
 
     const startClose = useCallback((source: string) => {
-        playSound(source === 'menu' ? 'hud-open.wav' : 'back.mp3');
+        playSound(source === 'notice' ? 'hud-open.wav' : 'back.mp3');
         setClosing(true);
     }, []);
 
     const finishClose = useCallback((withSound = true) => {
         if (withSound) playSound('startup-after-loading.wav');
         setClosing(false);
+
+        setOldScreen('dashboard');
         setScreen('dashboard');
     }, []);
 
@@ -77,6 +70,7 @@ export default function Dashboard() {
         if (tileIndex === TRAY_TILE) {
             if (statusRef.current === 'Play') {
                 playSound('hud-open.wav');
+                setOldScreen(screen);
                 setScreen('dvd-screensaver');
             } else {
                 toggleTray();
@@ -93,6 +87,7 @@ export default function Dashboard() {
                 window.location.href = tile.redirect as string;
             }, REDIRECT_DELAY);
         } else if (tile?.open) {
+            setOldScreen(screen);
             setScreen(tile.open);
         }
     }, [selectedCell, notify, statusRef, toggleTray, schedule]);
@@ -135,6 +130,31 @@ export default function Dashboard() {
     const isSelected = (tileIndex: number) =>
         screen === 'dashboard' && !closing && !aPressed && selectedTile === tileIndex;
 
+    useEffect(() => {
+        // const isTouchDevice =
+        //     matchMedia('(pointer: coarse)').matches && matchMedia('(hover: none)').matches;
+
+        const orientation = matchMedia('(orientation: landscape)');
+
+        if (!orientation.matches) {
+            setOldScreen(screen);
+            setScreen('notice');
+        } else {
+            setOldScreen(screen);
+            setScreen('dashboard');
+        }
+
+        orientation.addEventListener('change', (event) => {
+            if (!event.matches) {
+                setOldScreen(screen);
+                setScreen('notice');
+            } else if (screen == 'notice') {
+                setOldScreen(screen);
+                setScreen('dashboard');
+            }
+        });
+    }, []);
+
     return (
         <main
             style={{
@@ -143,14 +163,7 @@ export default function Dashboard() {
             className="dashboard has-wallpaper"
         >
             <Notification message={notification.text} nonce={notification.nonce} />
-            {screen === 'menu' && (
-                <Menu
-                    closing={closing}
-                    onConfirm={startClose}
-                    onReject={redirectMobileUser}
-                    onClosed={finishClose}
-                />
-            )}
+            {screen == 'notice' && <Notice />}
             {screen === 'theme-selector' && (
                 <ThemeSelector
                     closing={closing}
@@ -188,8 +201,13 @@ export default function Dashboard() {
                 )}
                 <div
                     id="scene"
-                    className={sceneClassName(screen, closing)}
-                    style={screen === 'menu' && !closing ? { display: 'none' } : undefined}
+                    className={
+                        screen == 'dashboard' && oldScreen == 'notice'
+                            ? 'scene-show'
+                            : screen != 'dashboard'
+                              ? 'zoom-in'
+                              : 'zoom-out'
+                    }
                 >
                     <nav></nav>
                     <table className="tiles-grid">

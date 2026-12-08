@@ -1,4 +1,4 @@
-.dvd-page{
+.dvd-page {
     position: absolute;
     inset: 0;
     width: 100dvw;
@@ -6,31 +6,30 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
 }
 
-.dvd-container{
+.dvd-container {
     position: relative;
-    height: 85dvh;
     aspect-ratio: 800 / 520;
+    height: min(85dvh, 61.75dvw);
     opacity: 0;
-
     transition: opacity 0.5s ease;
 }
 
-.dvd-show{
+.dvd-show {
     opacity: 1;
-
     transition: opacity 0.5s ease;
 }
 
-.dvd-crt{
+.dvd-crt {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
 }
 
-.dvd-background-screen{
+.dvd-background-screen {
     position: absolute;
     background-color: #000;
     top: 7.5%;
@@ -39,7 +38,7 @@
     width: 71%;
 }
 
-.dvd-screen{
+.dvd-screen {
     position: absolute;
     top: 7.5%;
     left: 6%;
@@ -47,7 +46,7 @@
     width: 71%;
 }
 
-.dvd-screen::before{
+.dvd-screen::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -57,18 +56,17 @@
 
     transition: opacity 0.2s ease 2.9s;
 
-
     background:
         repeating-linear-gradient(
             to bottom,
-            rgba(0, 0, 0, 0.3) 0px,
+            rgba(0, 0, 0, 0.3) 0,
             rgba(0, 0, 0, 0.3) 1px,
             transparent 1px,
             transparent 3px
         ),
         repeating-linear-gradient(
             to right,
-            rgba(255, 0, 0, 0.06) 0px,
+            rgba(255, 0, 0, 0.06) 0,
             rgba(255, 0, 0, 0.06) 1px,
             rgba(0, 255, 0, 0.06) 1px,
             rgba(0, 255, 0, 0.06) 2px,
@@ -76,54 +74,52 @@
             rgba(0, 0, 255, 0.06) 3px
         );
 
-    @starting-style{
+    @starting-style {
         opacity: 0;
     }
 }
 
-.dvd-logo{
+.dvd-logo {
     opacity: 1;
-    width: 90px;
-
+    width: 11.25%;
     transition: opacity 1s ease 3s;
-
     transform: translate(var(--x), var(--y));
     filter: drop-shadow(2px 0 rgba(255, 0, 0, 0.55))
         drop-shadow(-2px 0 rgba(0, 255, 255, 0.55));
 
-    @starting-style{
+    @starting-style {
         opacity: 0;
     }
 }
 
-.dvd-start-crt{
-    animation: dvd-start-crt 2s ease 1s forwards
+.dvd-start-crt {
+    animation: dvd-start-crt 2s ease 1s forwards;
 }
 
-@keyframes dvd-start-crt{
-    0%{
+@keyframes dvd-start-crt {
+    0% {
         background-color: transparent;
     }
-    2%{
+    2% {
         background-color: #dff5ff;
     }
-    5%{
+    5% {
         background-color: transparent;
         transform: scale(1, 1);
     }
-    30%{
+    30% {
         background-color: transparent;
         transform: scale(0.008, 0.008);
     }
-    50%{
+    50% {
         background-color: #dff5ff;
         transform: scale(0.008, 0.008);
     }
-    80%{
+    80% {
         background-color: #dff5ff;
         transform: scale(1, 0.008);
     }
-    100%{
+    100% {
         background-color: #dff5ff;
         transform: scale(1, 1);
     }

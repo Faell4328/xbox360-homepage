@@ -1,70 +1,87 @@
-#notification{
+#notification {
+    --notification-font: clamp(13px, 1.7vmin, 19px);
+    --notification-height: calc(var(--notification-font) * 3.89); /* 70/18 */
+    --notification-width: min(calc(var(--notification-font) * 30.5), 90dvw); /* 550/18 */
+    --orb-size: calc(var(--notification-font) * 4.72); /* 85/18 */
+
     z-index: 99999999;
     position: absolute;
-    bottom: 40px;
+    bottom: max(4vmin, 2dvh);
 
     display: flex;
     align-items: center;
-    width: 550px;
-    height: 70px;
+    width: var(--notification-width);
+    height: var(--notification-height);
 
     opacity: 0;
 
     transition: opacity 1s ease 0s;
 }
 
-#notification.notification-visible{
+#notification.notification-visible {
     opacity: 1;
-
-    transition: opacity 0.2s ease 0;
+    transition: opacity 0.2s ease 0s;
 }
 
-#notification.notification-visible #notification-text{
+#notification.notification-visible #notification-text {
     opacity: 1;
-
     transition: opacity 0.2s ease 0.7s;
 }
 
-#notification.notification-visible #notification-body{
-    width: 550px;
+#notification.notification-visible #notification-body {
+    width: var(--notification-width);
 }
 
-#notification-orb{
+#notification-orb {
     position: absolute;
-    margin-left: -10px;
+    margin-left: -1vmin;
     width: auto;
-    height: 85px;
+    height: var(--orb-size);
 
     transform: scale(0.5, 0.5);
     transition: transform 1s ease 1s;
 }
 
-#notification.notification-visible #notification-orb{
+#notification.notification-visible #notification-orb {
     transform: scale(1, 1);
-
     transition: transform 0.5s ease 0s;
 }
 
-
-#notification-body{
+#notification-body {
     display: flex;
     align-items: center;
-    padding-left: 70px;
+    padding-left: var(--notification-height);
     background-color: #555;
-    border: 1px solid #333;
-    max-width: 550px;
-    width: 0px;
-    height: 70px;
-    border-radius: 60px;
+    border: 0.1vmin solid #333;
+    max-width: var(--notification-width);
+    width: 0;
+    height: var(--notification-height);
+    border-radius: 999vmax;
+    overflow: hidden;
 
     transition: width 0.5s ease 0.2s;
 }
 
-#notification-text{
+#notification-text {
     color: #fff;
-    font-size: 18px;
-    padding: 20px;
+    font-size: var(--notification-font);
+    line-height: 1.2;
+    padding: calc(var(--notification-font) * 1.1);
     opacity: 0;
 
     transition: opacity 0.2s ease;
+}
+
+@media (max-width: 900px) {
+    #notification {
+        --notification-font: clamp(10px, 2.2vmin, 13px);
+        --notification-width: min(calc(var(--notification-font) * 25), 55dvw);
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    #notification {
+        --notification-font: clamp(9px, 2.2vmin, 11px);
+        --notification-width: min(calc(var(--notification-font) * 22), 40dvw);
+    }
 }

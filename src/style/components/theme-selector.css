@@ -1,6 +1,6 @@
-.theme-page{
+.theme-page {
     position: absolute;
-    left: 100px;
+    left: 10vmin;
     width: 100dvw;
     height: 100dvh;
 
@@ -8,46 +8,56 @@
     align-items: center;
 }
 
-.theme-container{
-    width: 20%;
-    height: 70%;
-    font-size: 18px;
+.theme-container {
+    width: 20dvw;
+    height: 70dvh;
+    font-size: clamp(1.5vmin, 1.8vmin, 2.6vmin);
     background-color: #ccc;
     opacity: 1;
+    overflow-y: auto;
 
     transition: opacity 0.5s ease 0.3s;
 
-    @starting-style{
+    @starting-style {
         opacity: 0;
     }
 }
 
-.theme-hidden{
+.theme-hidden {
     opacity: 0;
-
     transition: opacity 0.5s ease;
 }
 
-.theme-container header{
-    font-size: 22px;
+.theme-container header {
+    font-size: clamp(1.8vmin, 2.2vmin, 3.2vmin);
     font-weight: bold;
     color: #fff;
     background: linear-gradient(to top, #555, #aaa);
-    padding: 20px;
+    padding: 2vmin;
 }
 
-.theme-option{
-    margin-top: 80px;
-    width: 100%;
-
+.theme-option {
     display: block;
-    margin: auto;
-    padding: 20px;
-    border: 1px solid #aaa;
+    width: 100%;
+    padding: 2vmin;
+    border: 0.1vmin solid #aaa;
+    background: transparent;
 
-    transition: background-color 0.5s ease 0s;
+    transition: background-color 0.3s ease 0s;
 }
 
-.theme-option-selected{
+.theme-option-selected {
     background-color: #080;
+    color: #fff;
+}
+
+@media (orientation: portrait) {
+    .theme-page {
+        left: 0;
+        justify-content: center;
+    }
+    .theme-container {
+        width: 75dvw;
+        height: 65dvh;
+    }
 }

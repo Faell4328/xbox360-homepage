@@ -1,4 +1,4 @@
-.about-page{
+.about-page {
     position: absolute;
 
     width: 100dvw;
@@ -12,38 +12,38 @@
 
     transition: opacity 0.5s ease 0.5s;
 
-    @starting-style{
+    @starting-style {
         opacity: 0;
     }
 }
 
-.about-hidden{
+.about-hidden {
     opacity: 0;
-
     transition: opacity 0.5s ease;
 }
 
-.about-container{
+.about-container {
     max-width: 60dvw;
-    height: 60%;
+    height: 60dvh;
 
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 50px;
+    gap: 5vmin;
 
     background-color: rgba(223, 254, 255, 0.9);
-    border-radius: 20px;
-    padding: 30px;
+    border-radius: 2vmin;
+    padding: 3vmin;
+    overflow-y: auto;
 }
 
-.about-container img{
+.about-container img {
     height: 100%;
 }
 
-.about-page hr{
+.about-page hr {
     position: relative;
-    height: 5px;
+    height: 0.5vmin;
     width: 100%;
     border: none;
     background: linear-gradient(to right, #000, #000, #f00, #000, #000);
@@ -51,38 +51,50 @@
     animation: knight-rider 3s linear 0s infinite;
 }
 
-.about-page section{
-    margin: 20px 0px;
+.about-page section {
+    margin: 2vmin 0;
 }
 
-.about-project{
+.about-project {
     display: flex;
     align-items: center;
-    border: 1px solid #000;
-    margin: 10px 0;
-    padding: 10px;
-    border-radius: 20px;
+    border: 0.1vmin solid #000;
+    margin: 1vmin 0;
+    padding: 1vmin;
+    border-radius: 2vmin;
 }
 
-.about-project-description{
-    width: 500px;
+.about-project-description {
+    width: clamp(15rem, 50vmin, 40rem);
 }
 
-.about-project-icon{
-    padding: 5px;
-    margin: 0px 5px;
-    width: 80px;
+.about-project-icon {
+    padding: 0.5vmin;
+    margin: 0 0.5vmin;
+    width: 8vmin;
     height: auto;
 }
 
-@keyframes knight-rider{
-    0%{
+@keyframes knight-rider {
+    0% {
         background-position: 0 0;
     }
-    50%{
+    50% {
         background-position: 100% 0;
     }
-    100%{
+    100% {
         background-position: 0 0;
+    }
+}
+
+@media (orientation: portrait) {
+    .about-container {
+        flex-direction: column;
+        max-width: 90dvw;
+        height: 75dvh;
+    }
+    .about-container img {
+        height: auto;
+        max-height: 30dvh;
     }
 }

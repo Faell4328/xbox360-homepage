@@ -7,7 +7,7 @@
     border: 0 solid;
 }
 
-main{
+main {
     position: relative;
 }
 
@@ -20,10 +20,10 @@ body {
         "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     overflow: hidden;
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     user-select: none;
+    font-size: 1.5vmin;
 }
-
 
 button,
 input,
@@ -52,33 +52,24 @@ menu {
     list-style: none;
 }
 
-#root {
-    width: 100%;
-    height: 100%;
-}
-
+#root,
 #scene {
     width: 100%;
     height: 100%;
 }
 
 p {
-    padding: 2px 0;
+    padding: 0.2vmin 0;
 }
 
 .dashboard {
-    min-width: 100%;
-    min-height: 100%;
+    min-width: 100dvw;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
     background-color: #222;
     background-size: cover;
-    transition: all 0.5s ease 0s;
-}
-
-.dashboard.has-wallpaper {
-    transition: all 1s ease 0s;
 }
 
 .tiles-grid {
@@ -88,30 +79,19 @@ p {
 }
 
 .tile-small {
-    width: 260px;
-    height: 195px;
+    width: clamp(10rem, 26vmin, 30rem);
+    height: clamp(7.5rem, 19.5vmin, 22.5rem);
 }
+
 .tile-big {
-    width: 526px;
-    height: 396px;
-}
-
-.scene-hidden {
-    margin-top: 100px;
-    opacity: 0;
-    transition: all 1s ease 0s;
-}
-
-.scene-visible {
-    padding-top: 0px;
-    opacity: 1;
-    transition: all 0.5s ease 0s;
+    width: clamp(20rem, 52.6vmin, 60rem);
+    height: clamp(15rem, 39.6vmin, 45rem);
 }
 
 .tile {
     position: relative;
-    border: 2px solid #4ea94f;
-    margin: 3px;
+    border: 0.2vmin solid #4ea94f;
+    margin: 0.3vmin;
     background-color: #018801;
     background-size: cover;
     transition: transform 0.5s ease 0s;
@@ -135,8 +115,8 @@ p {
 }
 
 .tile-icon {
-    width: 90px;
-    height: 90px;
+    width: 9vmin;
+    height: 9vmin;
 }
 
 .tile-shine {
@@ -163,80 +143,80 @@ p {
 
 .tile-text {
     position: absolute;
-    bottom: 10px;
-    left: 10px;
-    font-size: 20px;
+    bottom: 1vmin;
+    left: 1vmin;
+    font-size: clamp(1.4vmin, 2vmin, 2.8vmin);
     color: #fff;
 }
 
 .controls {
     position: fixed;
-    left: 160px;
-    bottom: 40px;
+    left: 16vmin;
+    bottom: 4vmin;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.8vmin;
 }
 
 .control {
     display: flex;
     align-items: center;
     color: #fff;
-    gap: 8px;
+    gap: 0.8vmin;
 }
 
 .control img {
-    width: 40px;
-    height: 40px;
-    border-radius: 100px;
+    width: 4vmin;
+    height: 4vmin;
+    border-radius: 100%;
 }
 
 .control-arrows img {
-    width: 50px;
-    height: 50px;
+    width: 5vmin;
+    height: 5vmin;
 }
 
 .control p {
     color: #fff;
-    font-size: 18px;
+    font-size: clamp(1.4vmin, 1.8vmin, 2.6vmin);
     font-weight: bold;
 }
 
 @keyframes btn-flash {
     0% {
-        outline: 1px solid #fff;
+        outline: 0.1vmin solid #fff;
     }
     99% {
-        outline: 4px solid #fff;
+        outline: 0.4vmin solid #fff;
     }
     100% {
         outline: none;
     }
 }
 
-@keyframes zoom-in{
-    0%{
+@keyframes zoom-in {
+    0% {
         transform: scale(1, 1);
         opacity: 1;
     }
-    99%{
+    99% {
         transform: scale(3, 3);
         opacity: 0;
     }
-    100%{
+    100% {
         display: none;
         transform: scale(3, 3);
         opacity: 0;
     }
 }
 
-@keyframes zoom-out{
-    0%{
+@keyframes zoom-out {
+    0% {
         display: block;
         transform: scale(3, 3);
         opacity: 0;
     }
-    100%{
+    100% {
         transform: scale(1, 1);
         opacity: 1;
     }
@@ -246,10 +226,26 @@ p {
     animation: btn-flash 0.3s ease 0s;
 }
 
-.zoom-out{
+.zoom-out {
     animation: zoom-out 0.5s ease 0s forwards;
 }
 
-.zoom-in{
+.zoom-in {
     animation: zoom-in 0.5s ease 0s forwards;
+}
+
+
+@keyframes scene-show{
+    from {
+        opacity: 0;
+        margin-top: 10vmin;
+    }
+    to{
+        opacity: 1;
+        margin-top: 0vmin;
+    }
+}
+
+.scene-show {
+    animation: scene-show 0.5s ease 0s forwards;
 }

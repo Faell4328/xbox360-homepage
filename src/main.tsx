@@ -1,7 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import './style/index.css';
-import './style/components/menu.css';
 import './style/components/notification.css';
 
 const root = document.getElementById('root');

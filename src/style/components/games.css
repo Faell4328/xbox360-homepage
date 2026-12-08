@@ -1,91 +1,90 @@
 .games-page {
     position: absolute;
-    top: 0px;
-    left: 0px;
+    top: 0;
+    left: 0;
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 60px;
+    padding: 6vmin;
 
     transition: transform 1s ease 0.5s;
 
-    @starting-style{
+    @starting-style {
         transform: translateX(100dvw);
     }
 }
 
-.games-hidden{
+.games-hidden {
     opacity: 0;
-
-    transition: opacity 0.5s ease
+    transition: opacity 0.5s ease;
 }
 
-.game-list-container{
+.game-list-container {
     display: flex;
     width: 100%;
-    gap: 20px;
+    gap: 2vmin;
 
     transition: transform 0.4s ease 0s;
 }
 
-.game-selected{
+.game-selected {
     transform: scale(1.06, 1.06);
 }
 
-.game-container{
+.game-container {
     position: relative;
-    width: 380px;
-    height: 480px;
+    width: clamp(9rem, 38vmin, 27rem);
+    height: clamp(11.25rem, 48vmin, 34rem);
     flex-shrink: 0;
     background-color: #fff;
-    padding: 20px;
+    padding: 2vmin;
 
     transition: transform 0.3s ease;
 }
 
-.game-container p{
-    margin-top: 20px;
-    font-size: 22px;
+.game-container p {
+    margin-top: 2vmin;
+    font-size: clamp(1.8vmin, 2.2vmin, 3.2vmin);
 }
 
-.game-image{
+.game-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
-    width: 340px;
-    height: 340px;
 }
 
-.game-rating-row{
+.game-rating-row {
     display: flex;
 }
 
-.game-icon-list{
+.game-icon-list {
     position: absolute;
-    bottom: 20px;
-    right: 20px;
+    bottom: 2vmin;
+    right: 2vmin;
 
     display: flex;
     align-items: center;
 }
 
-.game-icon-list-item{
+.game-icon-list-item {
     object-fit: scale-down;
-    margin: 0px 5px;
-    width: 35px;
+    margin: 0 0.5vmin;
+    width: 3.5vmin;
     height: auto;
 }
 
-.game-icon{
+.game-icon {
     position: absolute;
-    bottom: 20px;
-    right: 20px;
+    bottom: 2vmin;
+    right: 2vmin;
 
-    width: 35px;
+    width: 3.5vmin;
     height: auto;
 }
 
-.game-rating{
-    width: 15px;
-    height: 15px;
+.game-rating {
+    width: 1.5vmin;
+    height: 1.5vmin;
 }

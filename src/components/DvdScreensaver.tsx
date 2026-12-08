@@ -10,7 +10,8 @@ const LOGO_BOUNCE = '/dvd-screensaver/head2.png';
 const LOGO_WIN = '/dvd-screensaver/head3.png';
 const LOGO_GIVEUP = '/dvd-screensaver/head4.png';
 
-const SPEED = 350;
+const CROSS_TIME = 1.5;
+
 const BOUNCE_ANIMATION = 300;
 const CELEBRATION_ANIMATION = 4000;
 const GIVEUP_BOUNCES = 30;
@@ -75,15 +76,21 @@ export default function DvdScreensaver({ closing, onClosing, onClosed, bIconRef 
         const maxX = background.clientWidth - logo.clientWidth;
         const maxY = background.clientHeight - logo.clientHeight;
 
+        const speed = Math.min(maxX, maxY) / CROSS_TIME;
+
+        const cornerTolerance = (speed / 30) * 1.5;
+
         let x = Math.random() * maxX;
         let y = Math.random() * maxY;
-        let vX = Math.random() > 0.5 ? -SPEED : SPEED;
-        let vY = Math.random() > 0.5 ? -SPEED : SPEED;
+        let vX = Math.random() > 0.5 ? -speed : speed;
+        let vY = Math.random() > 0.5 ? -speed : speed;
 
         let raf = 0;
         let last = performance.now();
 
-        const hittingCorner = () => (x >= maxX - 3 || x <= 3) && (y >= maxY - 3 || y <= 3);
+        const hittingCorner = () =>
+            (x >= maxX - cornerTolerance || x <= cornerTolerance) &&
+            (y >= maxY - cornerTolerance || y <= cornerTolerance);
 
         const tick = (now: number) => {
             const dt = (now - last) / 1000;

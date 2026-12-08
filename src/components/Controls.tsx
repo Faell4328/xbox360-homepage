@@ -18,10 +18,10 @@ export default function Controls({
 }: ControlsProps) {
     const showArrows = screen !== 'dvd-screensaver';
     const showA = screen === 'dashboard';
-    const showB = screen !== 'menu' && screen !== 'dashboard';
+    const showB = screen !== 'dashboard';
 
     return (
-        <footer className={`controls-wrap ${closing && screen === 'menu' ? 'show-animation' : ''}`}>
+        <footer className={`controls-wrap ${closing ? 'show-animation' : ''}`}>
             <div className="controls">
                 {showArrows && (
                     <div className="control control-arrows">
