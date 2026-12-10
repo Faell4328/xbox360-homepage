@@ -11,6 +11,7 @@ const THEMES = [
     { value: 'day', label: 'Day' },
     { value: 'night', label: 'Night' },
     { value: 'hajime', label: 'Hajime no Ippo' },
+    { value: 'happy-wars', label: 'Happy Wars' },
 ] as const;
 
 interface ThemeSelectorProps extends ScreenProps {

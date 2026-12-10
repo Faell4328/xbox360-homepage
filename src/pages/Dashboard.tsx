@@ -25,7 +25,7 @@ const LAYOUT = gridRows(GRID);
 
 export default function Dashboard() {
     const [isMobile, setIsMobile] = useState(false);
-    const [theme, setTheme] = useState('xbox');
+    const [theme, setTheme] = useState('happy-wars');
     const { status: discStatus, statusRef, toggleTray } = useDiscTray();
     const schedule = useTimeouts();
 
