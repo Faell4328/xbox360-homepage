@@ -19,6 +19,20 @@
     align-items: center;
 }
 
+#notice-container p{
+    font-size: 3rem;
+    color: #fff;
+    text-align: center;
+
+    opacity: 1;
+    transition: opacity 1s linear 0.5s;
+
+    @starting-style{
+        opacity: 0;
+    }
+}
+
+
 #notice-content{
     position: relative;
     display: flex;
@@ -27,7 +41,6 @@
     width: 30dvw;
     height: 30dvh;
 }
-
 
 #notice-content img{
     position: absolute;
@@ -39,12 +52,6 @@
     @starting-style{
         opacity: 0;
     }
-}
-
-#notice-container p{
-    font-size: 3rem;
-    color: #fff;
-    text-align: center;
 }
 
 #arrow{
