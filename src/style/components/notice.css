@@ -13,14 +13,10 @@
 }
 
 #notice-container{
-    width: 100dvw;
-    height: 100dvh;
-    overflow: hidden;
-
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    margin: auto;
 }
 
 #notice-content{
@@ -29,12 +25,13 @@
     justify-content: center;
     align-items: center;
     width: 30dvw;
-    height: 50dvh;
+    height: 30dvh;
 }
 
 
 #notice-content img{
     position: absolute;
+    margin: auto;
 
     opacity: 1;
     transition: opacity 1s linear 0.5s;
@@ -42,6 +39,12 @@
     @starting-style{
         opacity: 0;
     }
+}
+
+#notice-container p{
+    font-size: 3rem;
+    color: #fff;
+    text-align: center;
 }
 
 #arrow{
